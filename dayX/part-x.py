@@ -11,7 +11,7 @@ def get_input_files():
     curren_folder_path = os.path.dirname(current_file_path)
     file_paths = {
         'input': curren_folder_path + '\\input.txt',
-        'inputTest': curren_folder_path + '\\inputTest.txt',
+        'inputTest': curren_folder_path + '\\input-test.txt',
     }
     return file_paths
 
