@@ -17,7 +17,7 @@ def get_input_files():
 
 def parse_input_file(file_path):
     with open(file_path, 'r') as file:
-    return parsed_file
+        return parsed_file
 
 ## Main method ##
 if __name__ == "__main__":
