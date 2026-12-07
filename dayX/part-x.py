@@ -1,31 +1,30 @@
 ## imports ##
-import os
+from pathlib import Path
 
 ## variables ##
-expectedTestOutputPart1 = 0
-expectedTestOutputPart2 = 0
+EXPECTED_TEST_OUTPUT_PART_1 = None
+EXPECTED_TEST_OUTPUT_PART_2 = None
+HERE = Path(__file__).parent
 
 ## Methods ##
-def get_input_files():
-    current_file_path = os.path.abspath(__file__)
-    curren_folder_path = os.path.dirname(current_file_path)
-    file_paths = {
-        'input': curren_folder_path + '\\input.txt',
-        'inputTest': curren_folder_path + '\\input-test.txt',
-    }
-    return file_paths
-
-def parse_input_file(file_path):
+def parse_input(file_path):
+    parsed_file = []
     with open(file_path, 'r') as file:
-        return parsed_file
+        for line in file:
+            parsed_file.append(line.rstrip('\n'))
+    return parsed_file
+
+def solve_part_1(program):
+    raise NotImplementedError('Implement part 1')
+
+def solve_part_2(program):
+    raise NotImplementedError('Implement part 2')
 
 ## Main method ##
 if __name__ == "__main__":
-    file_paths = get_input_files()
-    # print(file_paths) #debug
-    # file_path = file_paths['input']
-    file_path = file_paths['inputTest'] #debug
-    print(file_path) 
-    parsed_file = parse_input_file(file_path)
-    print(parsed_file) 
-    
+    program = parse_input(HERE / "input.txt")
+    # program = parse_input(HERE / "input-test.txt")
+    score_part_1 = solve_part_1(program)
+    score_part_2 = solve_part_2(program)
+    print(f'Answer part 1: {score_part_1}')
+    print(f'Answer part 2: {score_part_2}')
